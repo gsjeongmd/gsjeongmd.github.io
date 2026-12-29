@@ -206,7 +206,10 @@ function draw(){
   // opening: widest far above the blade
   const slit=(a,b,wd)=>{if(b-a<2)return;const L=[],R=[];for(let y=Math.max(a,-20);y<=Math.min(b,V+20);y+=8){L.push([x-wd(y),y]);R.unshift([x+wd(y),y])}const e=Math.min(b,V+20);L.push([x-wd(e),e]);
     if(L.length<2)return;for(const [s,col] of[[7,'rgba(44,15,28,.22)'],[4,'#d8574f'],[0,'#6d1532']]){c.fillStyle=col;c.beginPath();[...L.map(([q,y])=>[q-(q<x-.5?s:0),y]),...R.map(([q,y])=>[q+(q>x+.5?s:0),y])].forEach(([q,y],i)=>i?c.lineTo(q,y):c.moveTo(q,y));c.fill()}};
-  slit(A,Math.min(tip,B),y=>m*Math.min(1,Math.pow(Math.max(0,tip-y)/340,.7)));
+  const F=top(document.querySelector('.fat'))-off;
+  // a fine line while the blade is in skin; it opens only as the cut goes deeper
+  const deep=Math.max(0,Math.min(1,(tip-F)/420)),wide=m*(.2+.8*deep*deep*(3-2*deep));
+  slit(A,Math.min(tip,B),y=>wide*Math.min(1,Math.pow(Math.max(0,tip-y)/340,.7))*Math.min(1,Math.pow(Math.max(0,y-A)/90,.6)));
   if(C<V&&Z>-60){slit(Math.max(C,tip),Z,y=>m*Math.min(1,Math.pow(Math.max(0,y-tip)/340,.7)));
     const e=Math.min(tip,Z);if(e>C){c.strokeStyle='#8e2f3c';c.lineWidth=3;c.beginPath();c.moveTo(x,Math.max(C,-10));c.lineTo(x,e);c.stroke();
       const u=W<700?.62:1,P=(d,w,s)=>{c.strokeStyle=s;c.lineWidth=w;c.stroke(new Path2D(d))},dot=(q,y,r,s)=>{c.fillStyle=s;c.beginPath();c.arc(q,y,r,0,7);c.fill()},each=(a,b,st,f)=>{for(let n=Math.max(0,Math.floor((-40-a)/st)),y;(y=a+st*(n+.5))<Math.min(b,V+40);n++)f(y,n)};
@@ -226,7 +229,6 @@ function draw(){
       if(last!==null&&tip<G+10){const a=lean(2),lx=NR*.87*k,ly=(-15+NR*.5)*k,nx=x+lx*Math.cos(a)-ly*Math.sin(a),ny=tip+lx*Math.sin(a)+ly*Math.cos(a);P(`M${x+w1} ${last-8*u}C${x+w1+24*u} ${last-2*u} ${nx+20*u} ${ny+34*u} ${nx} ${ny}`,3.4*u,'#33257f')}
       else if(tip<=H){const a=lean(2),lx=NR*.87*k,ly=(-15+NR*.5)*k,nx=x+lx*Math.cos(a)-ly*Math.sin(a),ny=tip+lx*Math.sin(a)+ly*Math.cos(a);P(`M${nx} ${ny}C${nx+16*u} ${ny+26*u} ${nx-14*u} ${ny+60*u} ${nx+6*u} ${ny+104*u}`,3*u,'#7a4fa8')}
     }}
-  const F=top(document.querySelector('.fat'))-off;
   if(tip<B+40){const Q=top(document.querySelector('.peri'))-off-20;open=.5+.5*Math.cos((tip-Q)/(W<700?17:26));tool(tip<F?0:tip<Q?1:4,x,tip)}else if(tip>C-40&&tip<Z+30)tool(tip<H?2:3,x,tip)}
 const ask=()=>{if(!queued)queued=requestAnimationFrame(draw)};
 addEventListener('scroll',ask,{passive:true});const ro=new ResizeObserver(ask);ro.observe($('body'));ro.observe(cv);draw();
