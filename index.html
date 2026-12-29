@@ -62,8 +62,7 @@ footer{background:linear-gradient(#3f82ea,#1d53b8);color:#fff;padding-block:70px
 <svg class="edge" data-c="#ffd257" data-o="#f7c5a2"></svg>
 <section class="fat"><div class="in"><h2>Fat</h2><p class="sub">Soft, yellow, and slower than it looks. These were the years of a pandemic hospital, then a colorectal fellowship.</p><div id="j2"></div></div></section>
 <svg class="edge" data-c="#f2f0f4" data-o="#ffd257"></svg>
-<section class="alba"><div class="in"><h2>Linea alba</h2><p class="sub">The white line down the middle, where the muscles meet. It carries the load, and it is what must hold when you close. As consultant, the operations are mine to answer for.</p><div id="j3"></div>
-  <div class="row"><div><div class="n">211</div><span>operations in 21 months as consultant</span></div><div><div class="n">73</div><span>of them abdominal operations beyond the appendix</span></div><div><div class="n">63</div><span>in patients aged 70 or over, 27 of them 80 or over</span></div></div></div></section>
+<section class="alba"><div class="in"><h2>Linea alba</h2><p class="sub">The white line down the middle, where the muscles meet. It carries the load, and it is what must hold when you close. As consultant, the operations are mine to answer for.</p><div id="j3"></div></div></section>
 <svg class="edge" data-c="#e8a3a8" data-o="#f2f0f4"></svg>
 <section class="peri"><div class="in"><h2>Peritoneum</h2><p class="sub">One thin layer left, almost clear. Lift it, look, then open it gently with the Metzenbaums. Judgement matters here as much as hands, and it goes on after the operation: I have directed a surgical intensive care unit and chaired a nutrition support team.</p></div></section>
 <svg class="edge" data-c="#6d1635" data-o="#c9606f"></svg>
@@ -231,8 +230,8 @@ function draw(){
   if(tip<B+40){const Q=top(document.querySelector('.peri'))-off-20;open=.5+.5*Math.cos((tip-Q)/(W<700?17:26));tool(tip<F?0:tip<Q?1:4,x,tip)}else if(tip>C-40&&tip<Z+30)tool(tip<H?2:3,x,tip)}
 const ask=()=>{if(!queued)queued=requestAnimationFrame(draw)};
 addEventListener('scroll',ask,{passive:true});const ro=new ResizeObserver(ask);ro.observe($('body'));ro.observe(cv);draw();
-const links=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
-links.forEach(a=>io.observe(document.querySelector(a.hash)));io.observe($('top'));
+const links=[...document.querySelectorAll('nav a')],mark=()=>{let on=null;links.forEach(a=>{if(top(document.querySelector(a.hash))<innerHeight*.45)on=a});links.forEach(a=>a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
 }
 </script>
 </body>
