@@ -154,7 +154,7 @@ $('lift').addEventListener('click',lift);$('gut').addEventListener('click',lift)
 // the incision
 const cv=$('cut'),c=cv.getContext('2d');let W,V,k,queued=0;
 const top=e=>e.getBoundingClientRect().top;
-const NR=38,lean=q=>q===2?(W<700?.03:.09):q===3?(W<700?.03:.1):q===4&&W<700?-.05:.1;let sq=0,open=0,laid=0,last0=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const NR=38,lean=q=>q===2?(W<700?.03:.09):q===3?(W<700?.03:.1):q===4&&W<700?-.05:.1;let sq=0,open=0,laid=0,on=0,last0=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function tool(kind,x,y){
   c.save();c.translate(x,y);c.scale(k,k);c.rotate(lean(kind));c.lineCap='round';c.lineJoin='round';
   const g=c.createLinearGradient(-16,0,16,0);g.addColorStop(0,'#fff');g.addColorStop(.5,'#b8c2cf');g.addColorStop(1,'#5b677a');
@@ -206,7 +206,10 @@ function draw(){
   queued=0;const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
   W=w;V=h;k=W<700?.45:Math.min(1,W/1150);c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,V);
-  const x=W<700?W-39:W*.89,m=W<700?17:Math.min(74,W*.055),off=top(cv),tip=Math.min(V,innerHeight)*.56,A=top($('e1'))-off+24,B=top($('inside'))-off,C=top($('e2'))-off+20,Z=$('body').getBoundingClientRect().bottom-off-Math.min(V,innerHeight)*.5,G=top($('education'))-off-24,H=top($('service'))-off-22;
+  const x=W<700?W-39:W*.89,m=W<700?17:Math.min(74,W*.055),off=top(cv),vh=Math.min(V,innerHeight),raw=vh*.56,A=top($('e1'))-off+24,B=top($('inside'))-off,C=top($('e2'))-off+20,Z=$('body').getBoundingClientRect().bottom-off-vh*.59,G=top($('education'))-off-24,H=top($('service'))-off-22;
+  // once on, the dressing stays until it has left the screen
+  on=raw>=Z-2?1:Z-raw>vh*.75?0:on;if(Z-raw>vh*2)laid=0;
+  const tip=raw+Math.max(0,Z-raw)*laid;
   // opening: widest far above the blade
   const slit=(a,b,wd,floor='#6d1532')=>{if(b-a<2)return;const L=[],R=[];for(let y=Math.max(a,-20);y<=Math.min(b,V+20);y+=8){L.push([x-wd(y),y]);R.unshift([x+wd(y),y])}const e=Math.min(b,V+20);L.push([x-wd(e),e]);
     if(L.length<2)return;for(const [s,col] of[[7,'rgba(44,15,28,.22)'],[4,'#d8574f'],[0,floor]]){c.fillStyle=col;c.beginPath();[...L.map(([q,y])=>[q-(q<x-.5?s:0),y]),...R.map(([q,y])=>[q+(q>x+.5?s:0),y])].forEach(([q,y],i)=>i?c.lineTo(q,y):c.moveTo(q,y));c.fill()}};
@@ -237,7 +240,7 @@ function draw(){
     }}
   if(tip<B+40){const Q=top(document.querySelector('.peri'))-off-20;open=.5+.5*Math.cos((tip-Q)/(W<700?17:26));tool(tip<F?0:tip<Q?1:4,x,tip)}else if(tip>C-40&&laid<.3){c.globalAlpha=1-laid/.3;tool(tip<H?2:3,x+laid*60,Math.min(tip,Z)-laid*160);c.globalAlpha=1}
   // the last staple is in: lay one dressing, top to bottom
-  const now=performance.now(),goal=tip>=Z-2?1:tip<Z-14?0:laid>.5?1:0,step=Math.min(50,now-last0)/1300;last0=now;
+  const now=performance.now(),goal=on,step=Math.min(50,now-last0)/1300;last0=now;
   if(laid!==goal){laid=calm.matches?goal:goal?Math.min(1,laid+step):Math.max(0,laid-step*2);ask()}
   if(laid>.2)dressing(x,Z,(laid-.2)/.8)}
 function dressing(x,Z,q){
