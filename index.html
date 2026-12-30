@@ -71,9 +71,9 @@ footer{background:linear-gradient(#326ed3,#1d53b8);color:#fff;padding-block:70px
   <div class="open"><div><svg id="gut" viewBox="0 0 800 900" role="img" aria-label="Drawing of the abdominal organs with the number of operations beside each"></svg></div>
   <div><button class="go" id="lift" aria-controls="gut" aria-pressed="false">Lift the omentum</button><ul id="list" style="margin-top:24px"></ul><p class="fine">From my personal operative log, July 2017 to December 2026, with no patient details. Operations where I assisted are not in this list, and neither are 55 minor procedures such as wound care and central lines, which the career totals above do include. Each is counted once, under its primary procedure. On the drawing, the 10 at the stomach and duodenum are 9 repairs and 1 gastrectomy. Thirteen of the colorectal resections were at the appendix and cecum.</p></div></div></div></section>
 <svg class="edge" data-c="#f2f0f4" data-o="#6d1635" id="e2"></svg>
-<section class="alba" id="research"><div class="in"><p class="kick">Research and awards</p><h2>Closing</h2><p class="sub">Out the way we came, deepest layer first. The linea alba is closed with one continuous suture: papers, presentations, and awards.</p><div class="tabs" id="tabs" role="group" aria-label="Filter the record"></div><ul id="rec"></ul></div></section>
+<section class="alba" id="research"><div class="in"><p class="kick">Research and awards</p><h2>Closing</h2><p class="sub">Out the way we came, deepest layer first. The linea alba is closed with one continuous looped PDS suture: papers, presentations, and awards.</p><div class="tabs" id="tabs" role="group" aria-label="Filter the record"></div><ul id="rec"></ul></div></section>
 <svg class="edge" data-c="#ffd257" data-o="#f2f0f4"></svg>
-<section class="fat" id="education"><div class="in"><p class="kick">Education and licenses</p><h2>Fat again</h2><p class="sub">When it is deep, a few interrupted sutures bring it together.</p><div class="cols"><div><h3>Education</h3><ul id="edu"></ul></div><div><h3>Licenses and certification</h3><ul id="lic"></ul></div><div><h3>Societies</h3><ul id="soc"></ul></div></div></div></section>
+<section class="fat" id="education"><div class="in"><p class="kick">Education and licenses</p><h2>Fat again</h2><p class="sub">When it is deep, a few interrupted 3-0 Vicryl sutures bring it together.</p><div class="cols"><div><h3>Education</h3><ul id="edu"></ul></div><div><h3>Licenses and certification</h3><ul id="lic"></ul></div><div><h3>Societies</h3><ul id="soc"></ul></div></div></div></section>
 <svg class="edge" data-c="#f7c5a2" data-o="#ffd257"></svg>
 <section class="skin" id="service"><div class="in"><p class="kick">Community</p><h2>Skin again</h2><p class="sub">The part a patient sees and lives with, closed with staples. Outside the operating room I work with disability organizations on health education and access to care, and I sign in Korean Sign Language.</p><div class="cols"><div><h3>Roles</h3><ul id="roles"></ul></div><div><h3>Talks and education</h3><ul id="talks"></ul></div><div><h3>Languages</h3><ul id="lang"></ul></div></div></div></section>
 <section class="skin" id="end"><div class="in"><p class="kick">Current position and contact</p><h2>Dressing</h2><p class="sub">One clean dressing over the wound, and the operation is over. The care goes on, in the unit and on the ward.</p><div class="job"><div><h3>Clinical Assistant Professor</h3><p>Division of Trauma and Surgical Critical Care, Department of Surgery, Seoul St. Mary's Hospital, The Catholic University of Korea</p></div></div><div class="job"><div><h3>Contact</h3><a href="mailto:jgs5950@gmail.com">jgs5950@gmail.com</a></div></div></div></section>
@@ -154,7 +154,7 @@ $('lift').addEventListener('click',lift);$('gut').addEventListener('click',lift)
 // the incision
 const cv=$('cut'),c=cv.getContext('2d');let W,V,k,queued=0;
 const top=e=>e.getBoundingClientRect().top;
-const NR=38,lean=q=>q===2?(W<700?.03:.09):q===3?(W<700?.03:.1):q===4&&W<700?-.05:.1;let sq=0,open=0,laid=0,on=0,shut=0,last0=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let NR=46;const lean=q=>q===2?(W<700?.03:.09):q===3?(W<700?.03:.1):q===4&&W<700?-.05:.1;let sq=0,open=0,laid=0,on=0,shut=0,last0=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function tool(kind,x,y){
   c.save();c.translate(x,y);c.scale(k,k);c.rotate(lean(kind));c.lineCap='round';c.lineJoin='round';
   const g=c.createLinearGradient(-16,0,16,0);g.addColorStop(0,'#fff');g.addColorStop(.5,'#b8c2cf');g.addColorStop(1,'#5b677a');
@@ -169,9 +169,9 @@ function tool(kind,x,y){
     p('M2 -104C6 -170 14 -240 17 -326L27 -324C25 -240 20 -170 13 -104Z',dk);gold(29,-350);
     p('M1 1Q7 5 10 -2L17 -86H1Z',dk);p('M0 0L5 0L9 -84H2Z','#e0a52c');
     // needle, held a third of the way from the thread
-    const R=NR,cy=-15+R,a0=-Math.PI/6,a1=-Math.PI*1.17,N=40,wd=i=>i>N*.72?3.3*(N-i)/(N*.28):3.3,O=[],I=[];
+    const R=NR,cy=-15+R,a0=-Math.PI/6,a1=-Math.PI*1.17,N=40,wd=(i,g=NR>40?4.3:2.3)=>i>N*.72?g*(N-i)/(N*.28):g,O=[],I=[];
     for(let i=0;i<=N;i++){const a=a0+(a1-a0)*i/N,q=wd(i);O.push([Math.cos(a)*(R+q),cy+Math.sin(a)*(R+q)]);I.unshift([Math.cos(a)*(R-q),cy+Math.sin(a)*(R-q)])}
-    c.beginPath();[...O,...I].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle='#e9eef4';c.strokeStyle='#2f3947';c.lineWidth=2.4;c.stroke();c.fill();
+    c.beginPath();[...O,...I].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle='#e9eef4';c.strokeStyle='#2f3947';c.lineWidth=NR>40?2.6:2;c.stroke();c.fill();
     c.strokeStyle='#7d899a';c.lineWidth=1.6;c.beginPath();c.arc(0,cy,R-1.4,a0,a1+.5,true);c.stroke();
     // near half over it
     p('M-7 -1Q-3 5 3 1L4 -40L6 -88H-14L-11 -40Z',g);l('M-5 -6L-9 -78',1.8,'#fff');for(let i=0;i<5;i++)l(`M${-6-i*.35} ${-26-i*8}l7 -4`,1.3,'rgba(63,74,91,.55)');
@@ -242,27 +242,30 @@ function draw(){
   const F=top(document.querySelector('.fat'))-off;
   // a fine line while the blade is in skin; it opens only as the cut goes deeper
   const deep=Math.max(0,Math.min(1,(tip-F)/420)),wide=m*(.2+.8*deep*deep*(3-2*deep));
+  NR=tip<G?46:25;
   slit(A,Math.min(tip,B),y=>wide*Math.min(1,Math.pow(Math.max(0,tip-y)/340,.7))*Math.min(1,Math.pow(Math.max(0,y-A)/90,.6)));
   if(C<V&&Z>-60){const ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},wd=y=>m*(1-.22*ez((y-G+60)/120)-.24*ez((y-H+60)/120))*Math.min(1,Math.pow(Math.max(0,y-tip)/340,.7))*Math.min(1,Math.pow(Math.max(0,Z-y)/110,.6));
-    for(const [a,b,floor,seam] of[[C,G,'#6d1532'],[G,H,'#e6e0ec','#33257f'],[H,Z+30,'#f9c94a','#7a4fa8']]){const y0=Math.max(a,tip,-20),y1=Math.min(b,V+20);if(y1<=y0)continue;c.save();c.beginPath();c.rect(x-m-20,a===C?y0-20:y0,2*m+40,y1-y0+(a===C?20:0));c.clip();slit(Math.max(C,tip),Z,wd,floor);
+    for(const [a,b,floor,seam] of[[C,G,'#6d1532'],[G,H,'#e6e0ec','#4b2f9c'],[H,Z+30,'#f9c94a','#fffdf5']]){const y0=Math.max(a,tip,-20),y1=Math.min(b,V+20);if(y1<=y0)continue;c.save();c.beginPath();c.rect(x-m-20,a===C?y0-20:y0,2*m+40,y1-y0+(a===C?20:0));c.clip();slit(Math.max(C,tip),Z,wd,floor);
       if(seam){const st=a===G?30:84;c.strokeStyle=a===G?'#b9b0c6':'#cf9620';c.lineWidth=2;c.beginPath();c.moveTo(x,y0);c.lineTo(x,Math.min(y1,Z-20));c.stroke();c.strokeStyle=seam;c.lineWidth=3;c.lineCap='round';c.globalAlpha=.75;for(let y=a+st*(Math.floor((y0-a)/st)+.5);y<Math.min(y1,Z-24);y+=st){const q=Math.min(W<700?6:13,wd(y)*.5);if(q>2){c.beginPath();c.moveTo(x-q,y+(a===G?4:0));c.lineTo(x+q,y-(a===G?4:0));c.stroke()}}}c.restore()}
     const e=Math.min(tip,Z);if(e>C){c.strokeStyle='#8e2f3c';c.lineWidth=3;c.beginPath();c.globalAlpha=1-laid;c.moveTo(x,Math.max(C,-10));c.lineTo(x,e);c.stroke();c.globalAlpha=1;
       const u=W<700?.62:1,P=(d,w,s)=>{c.strokeStyle=s;c.lineWidth=w;c.stroke(new Path2D(d))},dot=(q,y,r,s)=>{c.fillStyle=s;c.beginPath();c.arc(q,y,r,0,7);c.fill()},each=(a,b,st,f)=>{for(let n=Math.max(0,Math.floor((-40-a)/st)),y;(y=a+st*(n+.5))<Math.min(b,V+40);n++)f(y,n)};
       c.lineCap='round';c.lineJoin='round';
-      // linea alba: one running stitch
+      const pds=D=>{for(const o of[-2.3,2.3]){c.save();c.translate(0,o*u);P(D,3.6*u,'#3d2483');P(D,1.2*u,'#a48cf0');c.restore()}},
+        vic=(D,q=1)=>{P(D,4.6*u*q,'#8f6a2c');P(D,3*u*q,'#fffdf5');c.setLineDash([1.6*u,2.4*u]);c.lineCap='butt';P(D,3*u*q,'#dccdab');c.setLineDash([]);c.lineCap='round'};
+      // linea alba: one running looped PDS, locked through its own loop
       const s1=42*u,w1=25*u,e1=Math.min(e-10*u,G-14*u);let last=null;
       each(C,e1,s1,(y,n)=>{if(y+s1<e1)P(`M${x+w1} ${y-8*u}L${x-w1} ${y+s1+8*u}`,2.5*u,'rgba(74,60,140,.2)');
         for(const q of[-1,1])dot(x+q*w1,y-q*8*u,4.6*u,'#a78fa0');
-        const D=`M${x-w1} ${y+8*u}C${x-w1*.4} ${y-1*u} ${x+w1*.4} ${y-7*u} ${x+w1} ${y-8*u}`;c.save();c.translate(0,3*u);P(D,5*u,'rgba(44,15,28,.22)');c.restore();P(D,5*u,'#33257f');P(D,1.5*u,'#8f80dd');
-        if(!n){P(`M${x-w1} ${y+8*u}l${-9*u} ${-12*u}M${x-w1} ${y+8*u}l${-14*u} ${-3*u}`,3.2*u,'#33257f');dot(x-w1,y+8*u,5.5*u,'#33257f')}last=y});
+        const D=`M${x-w1} ${y+8*u}C${x-w1*.4} ${y-1*u} ${x+w1*.4} ${y-7*u} ${x+w1} ${y-8*u}`;c.save();c.translate(0,3*u);P(D,5*u,'rgba(44,15,28,.22)');c.restore();pds(D);
+        if(!n){c.strokeStyle='#3d2483';c.lineWidth=3.2*u;c.beginPath();c.ellipse(x-w1-5*u,y+4*u,10*u,5.5*u,.9,0,7);c.stroke();c.strokeStyle='#a48cf0';c.lineWidth=u;c.stroke()}last=y});
       // fat: a few loose single stitches
-      each(G,Math.min(e-8*u,H-20*u),118*u,y=>{const w=20*u,D=`M${x-w} ${y}Q${x} ${y-7*u} ${x+w} ${y}`;for(const q of[-1,1])dot(x+q*w,y,4*u,'#cf9620');P(D,4*u,'#7a4fa8');P(`M${x} ${y-4*u}l${-9*u} ${-13*u}M${x} ${y-4*u}l${11*u} ${-12*u}`,3*u,'#7a4fa8');dot(x,y-4*u,5*u,'#643c91')});
+      each(G,Math.min(e-8*u,H-20*u),118*u,y=>{const w=20*u,D=`M${x-w} ${y}Q${x} ${y-7*u} ${x+w} ${y}`;for(const q of[-1,1])dot(x+q*w,y,4*u,'#cf9620');vic(D);vic(`M${x} ${y-4*u}l${-8*u} ${-11*u}M${x} ${y-4*u}l${9*u} ${-10*u}`,.85);dot(x,y-4*u,4.8*u,'#8f6a2c');dot(x,y-4*u,3.6*u,'#fffdf5')});
       // skin: staples
       const s3=36*u;each(H,e-4*u,s3,y=>{c.globalAlpha=1-laid;const w=17*u,D=`M${x-w} ${y+6*u}V${y}Q${x-w} ${y-3*u} ${x-w+3*u} ${y-3*u}H${x+w-3*u}Q${x+w} ${y-3*u} ${x+w} ${y}V${y+6*u}`;
         for(const q of[-1,1])dot(x+q*w,y+7*u,4.4*u,'#b5524a');c.save();c.translate(2*u,3.5*u);P(D,4.5*u,'rgba(44,15,28,.25)');c.restore();P(D,5.4*u,'#566275');P(D,3.4*u,'#c9d2dc');P(`M${x-w+4*u} ${y-3.8*u}H${x+w-5*u}`,1.3*u,'#fff');c.globalAlpha=1});
       if(tip>H){const f=(((tip-H)/s3-.5)%1+1)%1;sq=Math.max(0,1-Math.min(f,1-f)*3.2)}
-      if(last!==null&&tip<G+10){const a=lean(2),lx=NR*.87*k,ly=(-15+NR*.5)*k,nx=x+lx*Math.cos(a)-ly*Math.sin(a),ny=tip+lx*Math.sin(a)+ly*Math.cos(a);P(`M${x+w1} ${last-8*u}C${x+w1+24*u} ${last-2*u} ${nx+20*u} ${ny+34*u} ${nx} ${ny}`,3.4*u,'#33257f')}
-      else if(tip<=H){const a=lean(2),lx=NR*.87*k,ly=(-15+NR*.5)*k,nx=x+lx*Math.cos(a)-ly*Math.sin(a),ny=tip+lx*Math.sin(a)+ly*Math.cos(a);P(`M${nx} ${ny}C${nx+16*u} ${ny+26*u} ${nx-14*u} ${ny+60*u} ${nx+6*u} ${ny+104*u}`,3*u,'#7a4fa8')}
+      if(last!==null&&tip<G+10){const a=lean(2),lx=NR*.87*k,ly=(-15+NR*.5)*k,nx=x+lx*Math.cos(a)-ly*Math.sin(a),ny=tip+lx*Math.sin(a)+ly*Math.cos(a);pds(`M${x+w1} ${last-8*u}C${x+w1+24*u} ${last-2*u} ${nx+20*u} ${ny+34*u} ${nx} ${ny}`)}
+      else if(tip<=H){const a=lean(2),lx=NR*.87*k,ly=(-15+NR*.5)*k,nx=x+lx*Math.cos(a)-ly*Math.sin(a),ny=tip+lx*Math.sin(a)+ly*Math.cos(a);vic(`M${nx} ${ny}C${nx+16*u} ${ny+26*u} ${nx-14*u} ${ny+60*u} ${nx+6*u} ${ny+104*u}`)}
     }}
   const J=W<700?150:230,en=Math.max(0,Math.min(1,(tip-B+J)/J));
   if(tip>B-J&&tip<C-40){const v=en*en*(3-2*en);hand(x,tip-(1-v)*vh*.62+Math.max(0,tip-B)*.35,B,1)}
