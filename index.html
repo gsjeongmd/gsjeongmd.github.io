@@ -18,7 +18,7 @@ h1,h2,.n{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1;letter-s
 h2{font-size:clamp(44px,7vw,96px)}h3{font-size:20px;line-height:1.25;font-weight:700}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-#body{position:relative}#cut{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;pointer-events:none;z-index:1}
+#body,#inside{position:relative}#cut2{position:absolute;left:0;bottom:100%;width:100%;height:420px;pointer-events:none;z-index:0}#cut{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;pointer-events:none;z-index:1}
 section,header,footer{padding:clamp(72px,12vh,150px) var(--lane) clamp(72px,12vh,150px) max(6vw,18px)}
 .in{position:relative;z-index:2;max-width:900px}
 .edge{display:block;width:100%;height:46px;margin-bottom:-1px;position:relative}
@@ -48,7 +48,8 @@ h1{font-size:clamp(54px,9.6vw,136px);line-height:1}h1 span{font-size:.65em;lette
 .fine{font-size:14px;margin-top:28px;max-width:80ch}
 footer{background:linear-gradient(#326ed3,#1d53b8);color:#fff;padding-block:70px 60px}
 @media(max-width:900px){.cols,.open{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){header{height:70vh;height:70svh;min-height:480px}#rec li{grid-template-columns:3.4em minmax(0,1fr)}#rec li div{grid-column:1/-1}.row{grid-template-columns:minmax(0,1fr);gap:18px}.job{grid-template-columns:minmax(0,1fr)}.job .n{text-align:start}.job .n:empty{display:none}}
+.peri{min-height:125vh;min-height:125svh;padding-bottom:150px}.peri .in{position:sticky;top:22vh}
+@media(max-width:640px){.peri{min-height:115vh;min-height:115svh;padding-bottom:120px}.peri .in{top:14vh}header{height:70vh;height:70svh;min-height:480px}#rec li{grid-template-columns:3.4em minmax(0,1fr)}#rec li div{grid-column:1/-1}.row{grid-template-columns:minmax(0,1fr);gap:18px}.job{grid-template-columns:minmax(0,1fr)}.job .n{text-align:start}.job .n:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -67,7 +68,7 @@ footer{background:linear-gradient(#326ed3,#1d53b8);color:#fff;padding-block:70px
 <svg class="edge" data-c="#e8a3a8" data-o="#f2f0f4"></svg>
 <section class="peri"><div class="in"><p class="kick">Critical care</p><h2>Peritoneum</h2><p class="sub">One thin layer left, almost clear. Lift it, look, then open it gently with Metzenbaum scissors. Judgment matters here as much as steady hands, and it goes on after the operation: I have directed a surgical intensive care unit and chaired a nutrition support team.</p></div></section>
 <svg class="edge" data-c="#6d1635" data-o="#c9606f"></svg>
-<section class="cav" id="inside"><div class="in"><p class="kick">Operations</p><h2>Inside</h2><p class="sub">The omentum lies over the bowel like an apron. Lift it to see what I have worked on. Here are the major operations I have performed as primary surgeon: 324, elective and emergency, 204 of them completed laparoscopically.</p>
+<section class="cav" id="inside"><canvas id="cut2" aria-hidden="true"></canvas><div class="in"><p class="kick">Operations</p><h2>Inside</h2><p class="sub">The omentum lies over the bowel like an apron. Lift it to see what I have worked on. Here are the major operations I have performed as primary surgeon: 324, elective and emergency, 204 of them completed laparoscopically.</p>
   <div class="open"><div><svg id="gut" viewBox="0 0 800 900" role="img" aria-label="Drawing of the abdominal organs with the number of operations beside each"></svg></div>
   <div><button class="go" id="lift" aria-controls="gut" aria-pressed="false">Lift the omentum</button><ul id="list" style="margin-top:24px"></ul><p class="fine">From my personal operative log, July 2017 to December 2026, with no patient details. Operations where I assisted are not in this list, and neither are 55 minor procedures such as wound care and central lines, which the career totals above do include. Each is counted once, under its primary procedure. On the drawing, the 10 at the stomach and duodenum are 9 repairs and 1 gastrectomy. Thirteen of the colorectal resections were at the appendix and cecum.</p></div></div></div></section>
 <svg class="edge" data-c="#f2f0f4" data-o="#6d1635" id="e2"></svg>
@@ -152,7 +153,7 @@ const lift=()=>{const u=$('gut').classList.toggle('up');$('lift').textContent=u?
 $('lift').addEventListener('click',lift);$('gut').addEventListener('click',lift);
 
 // the incision
-const cv=$('cut'),c=cv.getContext('2d');let W,V,k,queued=0;
+const cv=$('cut'),c1=cv.getContext('2d'),cv2=$('cut2'),c2=cv2.getContext('2d');let c=c1;let W,V,k,queued=0;
 const top=e=>e.getBoundingClientRect().top;
 let NR=46;const lean=q=>q===2?(W<700?.03:.09):q===3?(W<700?.03:.1):q===4&&W<700?-.05:.1;let sq=0,open=0,laid=0,on=0,shut=0,lag=0,last0=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function tool(kind,x,y){
@@ -202,24 +203,19 @@ function tool(kind,x,y){
     p('M-15 -58Q-18 -58 -18 -62L-19 -112Q-19 -118 -14 -118H8Q12 -118 12 -113L10 -62Q10 -58 6 -58Z','#a9cdf5');for(let i=0;i<7;i++)l(`M-12 ${-63-i*7.6}v-3.4H5v3.4`,1.7,'#44536a');
     c.fillStyle='#cbd4df';c.beginPath();c.arc(-10,-138,6,0,7);c.fill();c.fillStyle='#7c8899';c.beginPath();c.arc(-10,-138,2.6,0,7);c.fill()}
   c.restore()}
-// one gloved hand, narrow and quiet, slips in closed, then spreads its fingers (s: 0 to 1) to make room
-function hand(x,y,B,a,s){
-  const z=W<700?.34:Math.min(1,W/1150)*.74,L=W<700?60:170,n=cv.width/W,H=430*z,top0=y-H-6;if(top0>B+L||a<=0)return;
-  const o=document.createElement('canvas'),w=o.width=Math.ceil(260*z*n),h=o.height=Math.ceil((H+14)*n),g=o.getContext('2d');g.setTransform(z*n,0,0,z*n,130*z*n,(H+6)*n);g.lineCap='round';g.lineJoin='round';
-  const p=(D,f)=>{g.fillStyle=f;g.fill(new Path2D(D))},l=(D,q,f)=>{g.strokeStyle=f;g.lineWidth=q;g.stroke(new Path2D(D))};
-  const edge='#b9996b',skin='#f5e9d2',dark='#e6d3b0',finger=(bx,by,len,q,ang,f)=>{const a=ang*Math.PI/180,b=a*.72,mx=bx+Math.sin(a)*len*.5,my=by+Math.cos(a)*len*.5,D=`M${bx} ${by}Q${mx} ${my} ${mx+Math.sin(b)*len*.5} ${my+Math.cos(b)*len*.5}`;l(D,q+4,edge);l(D,q,f)};
-  const palm=`M-29 -300C-29 -250 -34 -214 -40 -180Q${-43-3*s} -140 ${-38-4*s} -124Q0 ${-112-2*s} ${38+4*s} -126Q${43+2*s} -150 40 -180C37 -214 30 -250 29 -300Z`;
-  l(palm,4,edge);
-  // thumb, little, ring, index, middle
-  finger(-25,-172,74+12*s,23,-9-43*s,dark);
-  finger(27+3*s,-126,80,19,1+25*s,skin);finger(10+2*s,-124,102,21,8*s,skin);finger(-26-3*s,-124,90,21,-1-21*s,skin);finger(-9,-124,112,22,-6*s,skin);
-  p(palm,skin);for(const [a,b] of[[-26-3*s,-1-21*s],[-9,-6*s],[10+2*s,8*s],[27+3*s,1+25*s]]){const r=b*Math.PI/180;l(`M${a} -128L${a+Math.sin(r)*16} ${-124+Math.cos(r)*16}`,18,skin)}
-  p('M29 -300C30 -250 37 -214 40 -180Q43 -150 40 -126L30 -124Q31 -150 27 -180C22 -214 14 -250 14 -300Z',dark);
-  p('M-46 -440H46L36 -232Q0 -222 -36 -232Z','#1f7f8c');p('M20 -440H46L36 -232Q28 -229 18 -228Z','#176671');l('M-36 -232Q0 -222 36 -232',3,'#176671');
-  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';
-  const fade=(y0,y1,c0,c1)=>{const m=g.createLinearGradient(0,y0*n,0,y1*n);m.addColorStop(0,c0);m.addColorStop(1,c1);g.fillStyle=m;g.fillRect(0,0,w,h)};
-  fade(0,H*.42,'rgba(0,0,0,0)','#000');fade(B-top0,B+L-top0,'#000','rgba(0,0,0,0)');
-  c.save();c.globalAlpha=a;c.drawImage(o,x-130*z,top0,w/n,h/n);c.restore()}
+// Richardson retractor over one edge of the wound, seen from above; dir 1 is the left edge, -1 the right
+function hook(x,y,dir,a){
+  if(a<=0)return;const ph=W<700,z=ph?.4:Math.min(1,W/1150)*.9,n=cv.width/W,o=document.createElement('canvas'),w=o.width=Math.ceil(330*z*n),h=o.height=Math.ceil(150*z*n),g=o.getContext('2d');g.setTransform(z*n,0,0,z*n,285*z*n,75*z*n);g.lineJoin='round';g.lineCap='round';
+  const edge='#4d596b',lg=(x0,y0,x1,y1,...s)=>{const m=g.createLinearGradient(x0,y0,x1,y1);s.forEach(([k,f])=>m.addColorStop(k,f));return m},
+    p=(D,f)=>{const q=new Path2D(D);g.strokeStyle=edge;g.lineWidth=2.6;g.stroke(q);g.fillStyle=f;g.fill(q,'evenodd')},l=(D,q,f)=>{g.strokeStyle=f;g.lineWidth=q;g.stroke(new Path2D(D))};
+  // shaft: it fades out before it reaches the text
+  p('M-168 -7.500H-62C-50 -8 -44 -14 -38 -24V24C-44 14 -50 8 -62 7.500H-168Z',lg(0,-10,0,10,[0,'#fff'],[.5,'#bcc6d2'],[1,'#697588']));l('M-160 -3.500H-62',1.6,'rgba(255,255,255,.9)');
+  // broad blade: flat over the skin, bright where it bends, then down into the dark
+  p('M-42 -36C-42 -46 -34 -50 -24 -50H8C20 -50 26 -44 26 -34Q20 0 26 34C26 44 20 50 8 50H-24C-34 50 -42 46 -42 36Q-36 0 -42 -36Z',lg(-42,0,26,0,[0,'#8f9bac'],[.3,'#d3dae3'],[.52,'#ffffff'],[.66,'#aab5c3'],[1,'#465266']));
+  l('M-30 -40Q-25 0 -30 40',1.6,'rgba(255,255,255,.7)');
+  g.globalCompositeOperation='source-atop';g.fillStyle=lg(2,0,28,0,[0,'rgba(74,12,36,0)'],[1,'rgba(74,12,36,.78)']);g.fillRect(0,-75,40,150);
+  g.globalCompositeOperation='destination-in';g.fillStyle=lg(-118,0,-56,0,[0,'rgba(0,0,0,0)'],[1,'#000']);g.fillRect(-300,-90,400,180);
+  c.save();c.translate(x,y);c.scale(dir,1);c.globalAlpha=a;c.shadowColor='rgba(60,10,25,.4)';c.shadowBlur=10*z*n;c.shadowOffsetY=6*z*n;c.drawImage(o,-285*z,-75*z,w/n,h/n);c.restore()}
 function draw(){
   queued=0;const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
@@ -233,16 +229,20 @@ function draw(){
   if(want<lag-1&&gap>g0&&!calm.matches){lag=Math.max(want,lag-dt*vh*.0022);ask()}else lag=want;
   const tip=raw+lag,back=shut?gap>g0&&!laid?Math.max(0,Math.min(1,(g0-lag)/(vh*.1))):0:1;
   // opening: widest far above the blade
-  const slit=(a,b,wd,floor='#6d1532')=>{if(b-a<2)return;const L=[],R=[];for(let y=Math.max(a,-20);y<=Math.min(b,V+20);y+=8){L.push([x-wd(y),y]);R.unshift([x+wd(y),y])}const e=Math.min(b,V+20);L.push([x-wd(e),e]);
-    if(L.length<2)return;for(const [s,col] of[[7,'rgba(44,15,28,.22)'],[4,'#d8574f'],[0,floor]]){c.fillStyle=col;c.beginPath();[...L.map(([q,y])=>[q-(q<x-.5?s:0),y]),...R.map(([q,y])=>[q+(q>x+.5?s:0),y])].forEach(([q,y],i)=>i?c.lineTo(q,y):c.moveTo(q,y));c.fill()}};
+  const slit=(a,b,wd,floor='#6d1532',from=b,lo=-20,hi=V+20,bare=0)=>{if(b-a<2)return;const L=[],R=[],y0=Math.max(a,lo),e=Math.min(b,hi);if(e<=y0)return;const put=y=>{L.push([x-wd(y),y]);R.unshift([x+wd(y),y])};
+    put(y0);for(let y=from+8*(Math.floor((y0-from)/8)+1);y<e;y+=8)put(y);put(e);
+    if(L.length<2)return;for(const [s,col] of[[7,'rgba(44,15,28,.22)'],[4,'#d8574f'],[0,floor]]){if(bare&&s>6)continue;c.fillStyle=col;c.beginPath();[...L.map(([q,y])=>[q-(q<x-.5?s:0),y]),...R.map(([q,y])=>[q+(q>x+.5?s:0),y])].forEach(([q,y],i)=>i?c.lineTo(q,y):c.moveTo(q,y));c.fill()}};
   const F=top(document.querySelector('.fat'))-off;
   // a fine line while the blade is in skin; it opens only as the cut goes deeper
   const deep=Math.max(0,Math.min(1,(tip-F)/420)),wide=m*(.2+.8*deep*deep*(3-2*deep));
   NR=tip<G?46:25;
-  const J=W<700?230:300,en=Math.max(0,Math.min(1,(tip-B+J)/J)),es=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},sp=es((en-.56)/.42);
-  slit(A,Math.min(tip,B),y=>wide*(1+.2*sp)*Math.min(1,Math.pow(Math.max(0,tip+14*sp-y)/(340-225*sp),.7-.2*sp))*Math.min(1,Math.pow(Math.max(0,y-A)/90,.6)));
+  const J=W<700?250:280,en=Math.max(0,Math.min(1,(tip-B+10)/J)),es=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},sp=es((en-.42)/.5);
+  const wa=y=>wide*(1+.3*sp)*Math.min(1,Math.pow(Math.max(0,tip+14*sp-y)/(340-225*sp),.7-.2*sp))*Math.min(1,Math.pow(Math.max(0,y-A)/90,.6));
+  const low=tip>B-10,h2=420,near=low&&B>-40&&B-h2<V+40;
+  if(near||cv2.on){const pw=Math.round(W*d),ph=Math.round(h2*d);if(cv2.width!==pw||cv2.height!==ph){cv2.width=pw;cv2.height=ph}c2.setTransform(1,0,0,1,0,0);c2.clearRect(0,0,pw,ph);cv2.on=near}
+  if(low){const px=v=>Math.round(v*d)/d,j0=px(B-400);slit(A,near?j0:B,wa);if(near)slit(Math.max(A,j0-1),px(B-350),wa,'#6d1532',B,-20,V+20,1);if(near){c=c2;c.setTransform(d,0,0,d,0,(h2-B)*d);slit(B-400,B,wa,'#6d1532',B,B-400,B);c=c1}}else slit(A,tip,wa);
   if(C<V&&Z>-60){const ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},wd=y=>m*(1-.22*ez((y-G+60)/120)-.24*ez((y-H+60)/120))*Math.min(1,Math.pow(Math.max(0,y-tip)/340,.7))*Math.min(1,Math.pow(Math.max(0,Z-y)/110,.6));
-    for(const [a,b,floor,seam] of[[C,G,'#6d1532'],[G,H,'#e6e0ec','#4b2f9c'],[H,Z+30,'#f9c94a','#fffdf5']]){const y0=Math.max(a,tip,-20),y1=Math.min(b,V+20);if(y1<=y0)continue;c.save();c.beginPath();c.rect(x-m-20,a===C?y0-20:y0,2*m+40,y1-y0+(a===C?20:0));c.clip();slit(Math.max(C,tip),Z,wd,floor);
+    for(const [a,b,floor,seam] of[[C,G,'#6d1532'],[G,H,'#e6e0ec','#4b2f9c'],[H,Z+30,'#f9c94a','#fffdf5']]){const y0=Math.max(a,tip,-20),y1=Math.min(b,V+20);if(y1<=y0)continue;c.save();c.beginPath();c.rect(x-m-20,a===C?y0-20:y0,2*m+40,y1-y0+(a===C?20:0));c.clip();slit(Math.max(C,tip),Z,wd,floor,tip>C?tip:Z);
       if(seam){const st=a===G?30:84;c.strokeStyle=a===G?'#b9b0c6':'#cf9620';c.lineWidth=2;c.beginPath();c.moveTo(x,y0);c.lineTo(x,Math.min(y1,Z-20));c.stroke();c.strokeStyle=seam;c.lineWidth=3;c.lineCap='round';c.globalAlpha=.75;for(let y=a+st*(Math.floor((y0-a)/st)+.5);y<Math.min(y1,Z-24);y+=st){const q=Math.min(W<700?6:13,wd(y)*.5);if(q>2){c.beginPath();c.moveTo(x-q,y+(a===G?4:0));c.lineTo(x+q,y-(a===G?4:0));c.stroke()}}}c.restore()}
     const e=Math.min(tip,Z);if(e>C){c.strokeStyle='#8e2f3c';c.lineWidth=3;c.beginPath();c.moveTo(x,Math.max(C,-10));c.lineTo(x,e);c.stroke();c.globalAlpha=1;
       const u=W<700?.62:1,P=(d,w,s)=>{c.strokeStyle=s;c.lineWidth=w;c.stroke(new Path2D(d))},dot=(q,y,r,s)=>{c.fillStyle=s;c.beginPath();c.arc(q,y,r,0,7);c.fill()},each=(a,b,st,f)=>{for(let n=Math.max(0,Math.floor((-40-a)/st)),y;(y=a+st*(n+.5))<Math.min(b,V+40);n++)f(y,n)};
@@ -264,8 +264,10 @@ function draw(){
       if(last!==null&&tip<G+10){const a=lean(2),lx=NR*.87*k,ly=(-15+NR*.5)*k,nx=x+lx*Math.cos(a)-ly*Math.sin(a),ny=tip+lx*Math.sin(a)+ly*Math.cos(a);pds(`M${x+w1} ${last-8*u}C${x+w1+24*u} ${last-2*u} ${nx+20*u} ${ny+34*u} ${nx} ${ny}`)}
       else if(tip<=H){const a=lean(2),lx=NR*.87*k,ly=(-15+NR*.5)*k,nx=x+lx*Math.cos(a)-ly*Math.sin(a),ny=tip+lx*Math.sin(a)+ly*Math.cos(a);vic(`M${nx} ${ny}C${nx+16*u} ${ny+26*u} ${nx-14*u} ${ny+60*u} ${nx+6*u} ${ny+104*u}`)}
     }}
-  if(tip>B-J&&tip<C-40){const v=es((en-.22)/.3);hand(x,tip-(1-v)*(W<700?30:64)+Math.max(0,tip-B)*.3,B,v,sp)}
-  if(en<.36){const q=en/.36;c.save();c.globalAlpha=1-q;c.translate(q*(W<700?10:50),-q*150);const Q=top(document.querySelector('.peri'))-off-20;open=.5+.5*Math.cos((tip-Q)/(W<700?17:26));tool(tip<F?0:tip<Q?1:4,x,tip);c.restore()}else if(tip>C-40&&laid<.3&&(on||(back>0&&!laid))){const v=Math.max(0,(laid-.1)/.2);c.globalAlpha=(1-v)*(on?1:back);tool(tip<H?2:3,x+v*50,Math.min(tip,Z)-v*130+(on?0:(1-back)*vh*.3));c.globalAlpha=1}
+  if(tip>B-10&&tip<C-40){ // a retractor on each side takes its edge and draws it apart, then lets go
+    const v=es((en-.22)/.22),out=es((tip-B-J)/(vh*.2)),far=(1-v+out)*(W<700?16:46),y=B-(W<700?40:72);
+    reach=(W<700?.4:Math.min(1,W/1150)*.9)*30,at=Y=>Math.max(wa(Y),reach)+far;if(near){c=c2;hook(x-at(y),y,1,v*(1-out));hook(x+at(y),y,-1,v*(1-out));c=c1}}
+  if(en<.2){const q=en/.2;c.save();c.globalAlpha=1-q;c.translate(q*(W<700?10:50),-q*150);const Q=top(document.querySelector('.peri'))-off-20;open=.5+.5*Math.cos((tip-Q)/(W<700?17:26));tool(tip<F?0:tip<Q?1:4,x,tip);c.restore()}else if(tip>C-40&&laid<.3&&(on||(back>0&&!laid))){const v=Math.max(0,(laid-.1)/.2);c.globalAlpha=(1-v)*(on?1:back);tool(tip<H?2:3,x+v*50,Math.min(tip,Z)-v*130+(on?0:(1-back)*vh*.3));c.globalAlpha=1}
   if(laid>.32)dressing(x,H+30,Z,(laid-.32)/.68)}
 // one long dressing over the whole stapled wound, pressed down from top to bottom
 function dressing(x,a0,Z,q){
